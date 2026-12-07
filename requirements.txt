@@ -1,0 +1,13 @@
+langchain
+python-dotenv
+langchain-community
+langchain-core
+langchain-openai
+langchain-google-genai
+langchain-groq
+langchain_nvidia_ai_endpoints
+streamlit
+langchain-text-splitters
+langchain_openai
+langchain_chroma
+pypdf
