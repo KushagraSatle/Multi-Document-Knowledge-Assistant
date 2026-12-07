@@ -34,15 +34,18 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
 model_1 = ChatGroq(
-    model="openai/gpt-oss-120b"
+    model="openai/gpt-oss-120b",
+    api_key=os.getenv("GROQ_API_KEY")
 )
 
 model_2 = ChatGoogleGenerativeAI(
-    model="gemini-3.5-flash-lite"
+    model="gemini-3.5-flash-lite",
+    api_key=os.getenv("GOOGLE_API_KEY")
 )
 
 model_3 = ChatNVIDIA(
-    model="nvidia/nemotron-3.5-lightning-30b-a3b"
+    model="nvidia/nemotron-3.5-lightning-30b-a3b",
+    api_key=os.getenv("NVIDIA_API_KEY")
 )
 
 model = model_1.with_fallbacks([
