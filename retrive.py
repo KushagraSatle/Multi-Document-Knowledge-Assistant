@@ -1,13 +1,14 @@
 import os
 from dotenv import load_dotenv
-from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
+# from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
+from langchain_voyageai import VoyageAIEmbeddings
 from langchain_chroma import Chroma
 load_dotenv()
 
 # Load existing vector database
-embeddings = NVIDIAEmbeddings(
-    model="nvidia/nemotron-3.5-embed-8b",
-    api_key=os.getenv("NVIDIA_API_KEY")
+embeddings = VoyageAIEmbeddings(
+    model="voyage-4",
+    voyage_api_key=os.getenv("VOYAGE_API_KEY")
 )
 
 vector_db = Chroma(

@@ -44,7 +44,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 def Document_splitting(document) :
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size = 300,
+        chunk_size = 400,
         chunk_overlap = 20
     )
 
@@ -56,15 +56,16 @@ def Document_splitting(document) :
 ### Embeddings and Database 
 
 from langchain_chroma import Chroma
-from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
+# from langchain_nvidia_ai_endpoints import NVIDIAEmbeddings
+from langchain_voyageai import VoyageAIEmbeddings
 from dotenv import load_dotenv
 load_dotenv()
 import os
 
 def embed_and_store(chunks) :
-    embeddings = NVIDIAEmbeddings(
-        model="nvidia/nemotron-3.5-embed-8b",
-        api_key = os.getenv("NVIDIA_API_KEY")
+    embeddings = VoyageAIEmbeddings(
+        model="voyage-4",
+        voyage_api_key=os.getenv("VOYAGE_API_KEY")
     )
 
     vector_db = Chroma.from_documents(
