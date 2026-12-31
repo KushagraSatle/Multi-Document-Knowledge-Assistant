@@ -12,3 +12,4 @@ langchain_openai
 langchain_chroma
 pypdf
 langchain_voyageai
+tokenizers==0.23.3
