@@ -7,7 +7,7 @@ load_dotenv()
 
 # Load existing vector database
 embeddings = VoyageAIEmbeddings(
-    model="voyage-4",
+    model="voyage-4-lite",
     voyage_api_key=os.getenv("VOYAGE_API_KEY")
 )
 

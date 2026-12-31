@@ -44,7 +44,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 def Document_splitting(document) :
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size = 400,
+        chunk_size = 200,
         chunk_overlap = 20
     )
 
@@ -64,7 +64,7 @@ import os
 
 def embed_and_store(chunks) :
     embeddings = VoyageAIEmbeddings(
-        model="voyage-4",
+        model="voyage-4-lite",
         voyage_api_key=os.getenv("VOYAGE_API_KEY")
     )
 
